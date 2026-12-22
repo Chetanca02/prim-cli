@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "prim status output",
+  "type": "object",
+  "required": ["schema", "primitives"],
+  "properties": {
+    "schema": {
+      "type": "integer",
+      "const": 1
+    },
+    "primitives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ref", "type", "name", "version", "released", "state", "uncommitted", "description", "path"],
+        "properties": {
+          "ref": {
+            "type": "string",
+            "pattern": "^(agent|skill|steering|hook)/[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["agent", "skill", "steering", "hook"]
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+(-[a-z0-9.]+)?(\\+[a-z0-9.]+)?$"
+          },
+          "released": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": ["clean", "modified", "unreleased", "invalid"]
+          },
+          "uncommitted": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1024
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

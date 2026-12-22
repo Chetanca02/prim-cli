@@ -1,0 +1,64 @@
+digraph "prim-cli-knowledge-graph" {
+    // Style
+    node [shape=box style=filled fillcolor="lightgray"];
+    edge [fontname="Helvetica" fontsize=10];
+    
+    // Main categories
+    "Specs" [shape=box style=filled fillcolor="lightblue"];
+    "Tests" [shape=box style=filled fillcolor="lightblue"];
+    "Python Scaffold" [shape=box style=filled fillcolor="lightblue"];
+    "Infrastructure" [shape=box style=filled fillcolor="lightblue"];
+    
+    // Specs (001-004) - all Approved
+    "001: Workspace Format" -> "002: Authoring Commands" [style=bold, color=blue];
+    "001: Workspace Format" -> "003: Git Wrapper" [style=bold, color=blue];
+    "001: Workspace Format" -> "004: Versioning" [style=bold, color=blue];
+    "002: Authoring Commands" -> "003: Git Wrapper" [style=bold, color=blue];
+    "002: Authoring Commands" -> "004: Versioning" [style=bold, color=blue];
+    "003: Git Wrapper" -> "004: Versioning" [style=bold, color=blue];
+    
+    // Spec nodes
+    "001: Workspace and primitive format" [shape=note, style=filled, fillcolor="lightgreen", fontname="Helvetica-Bold"];
+    "002: Authoring Commands" [shape=note, style=filled, fillcolor="lightgreen"];
+    "003: Git Wrapper and Version Control" [shape=note, style=filled, fillcolor="lightgreen"];
+    "004: Versioning and Releases" [shape=note, style=filled, fillcolor="lightgreen"];
+    
+    // Test Infrastructure
+    "Test Infrastructure" [shape=box style=filled fillcolor="lightyellow"];
+    "tests/diagnostics/test_codes.py" -> "001: Workspace Format" [style=dashed];
+    "tests/diagnostics/test_codes.py" -> "002: Authoring Commands" [style=dashed];
+    "tests/diagnostics/test_codes.py" -> "003: Git Wrapper" [style=dashed];
+    "tests/diagnostics/test_codes.py" -> "004: Versioning" [style=dashed];
+    "tests/diagnostics/test_codes.py" [shape=box style=filled fillcolor="lightyellow"];
+    
+    "tests/mutations.py" -> "tests/diagnostics/test_codes.py" [style=dashed, color=blue];
+    "tests/fixtures/golden/" [shape=folder, style=filled, fillcolor="lightyellow"];
+    
+    // Python Scaffold
+    "Python Scaffold" [shape=box style=filled fillcolor="lightyellow"];
+    "src/prim/cli/__init__.py" -> "Python Scaffold" [style=dashed];
+    "src/prim/cli/__init__.py" -> "src/prim/cli/init.py" [style=dashed];
+    "src/prim/cli/__init__.py" -> "src/prim/cli/author.py" [style=dashed];
+    "src/prim/cli/__init__.py" -> "src/prim/cli/vcs.py" [style=dashed];
+    "src/prim/cli/__init__.py" -> "src/prim/cli/release.py" [style=dashed];
+    "src/prim/cli/init.py" -> "Python Scaffold" [style=dashed];
+    "src/prim/cli/author.py" -> "Python Scaffold" [style=dashed];
+    "src/prim/cli/vcs.py" -> "Python Scaffold" [style=dashed];
+    "src/prim/cli/release.py" -> "Python Scaffold" [style=dashed];
+    "src/prim/cli.py" -> "Python Scaffold" [style=dashed];
+    "src/prim/core/__init__.py" -> "Python Scaffold" [style=dashed];
+    "src/prim/core/primitive.py" -> "Python Scaffold" [style=dashed];
+    "src/prim/core/workspace.py" -> "Python Scaffold" [style=dashed];
+    
+    // Infrastructure
+    "tests/diagnostics/test_codes.py" [shape=note, style=filled, fillcolor="lightcyan"];
+    "tests/diagnostics/test_codes.py" -> "tests/mutations.py" [style=dashed, color=green];
+    "tests/fixtures/golden/" [shape=folder, style=filled, fillcolor="lightgray"];
+    "tests/cli/test_imports.py" [shape=note, fillcolor="lightgray"];
+    "pyproject.toml" [shape=note, fillcolor="lightgray"];
+    "prim-cli/README.md" [shape=note, fillcolor="lightgray"];
+    
+    // Style notes
+    node [fontname="Helvetica"];
+    label = "prim-cli Knowledge Graph\n\nSpec-Driven Development:\n- Specs 001-004: All Approved\n- Tests: 33 diagnostic codes\n- Python Scaffold: Complete\n- Test Infrastructure: Ready\n- Dependencies: Install typer/rich/pydantic/pytest\n\nKnowledge Graph Generated: 2026-12-14";
+}

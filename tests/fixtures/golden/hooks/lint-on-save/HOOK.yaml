@@ -1,0 +1,12 @@
+name: lint-on-save
+type: hook
+version: 0.3.0
+description: Run ruff on saved Python files.
+event: file_saved
+matcher: "**/*.py"
+action:
+  command: ./run.sh
+timeout: 30
+---
+#!/usr/bin/env sh
+exit 0

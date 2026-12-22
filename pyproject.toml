@@ -1,0 +1,75 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "prim-cli"
+version = "0.1.0"
+description = "Git-backed CLI for version control and collaboration on Agent Primitives"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "prim-cli contributors"}
+]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "typer[all]>=0.12,<1.0",
+    "rich>=13.7,<14",
+    "pyyaml>=6.0,<7",
+    "pydantic>=2.7,<3",
+    "packaging>=23.0,<25",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9",
+    "pytest-mock>=3.12,<4",
+    "ruff>=0.5,<1",
+    "mypy>=1.10,<2",
+]
+test = [
+    "pytest>=8.0,<9",
+    "pytest-mock>=3.12,<4",
+]
+
+[project.scripts]
+prim = "prim.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/prim"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "PTH", "T20"]
+ignore = ["T201", "T203"]  # print and sys.stderr.write are allowed in CLI
+fix = true
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]

@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "prim log output",
+  "type": "object",
+  "required": ["schema", "commits"],
+  "properties": {
+    "schema": {
+      "type": "integer",
+      "const": 1
+    },
+    "commits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hash", "short_hash", "author", "date", "subject", "body"],
+        "properties": {
+          "hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "short_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{7,12}$"
+          },
+          "author": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

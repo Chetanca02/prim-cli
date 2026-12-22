@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "prim diff output (JSON mode)",
+  "type": "object",
+  "required": ["schema", "diff"],
+  "properties": {
+    "schema": {
+      "type": "integer",
+      "const": 1
+    },
+    "diff": {
+      "type": "string",
+      "description": "Unified diff output"
+    }
+  },
+  "additionalProperties": false
+}

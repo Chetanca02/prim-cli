@@ -1,0 +1,11 @@
+schema: 1
+name: prim-cli
+description: prim-cli's shared agents and skills
+default_branch: main
+paths:
+  agent: agents
+  skill: skills
+  steering: steering
+  hook: hooks
+platforms:
+- claude
